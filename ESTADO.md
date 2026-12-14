@@ -39,4 +39,6 @@ Al retomar una tarea, usa las comprobaciones de arriba como línea de base. Actu
 
 ## Preparación para GitHub y Render
 
-Se agregó render.yaml para una instancia Starter con disco persistente de 1 GB, production.py con Waitress y /healthz, y SENAL_DATA_DIR para separar SQLite del directorio del código. Se verificaron las rutas públicas y la creación del catálogo editorial en una base vacía. El procedimiento está en DESPLIEGUE.md. La creación en cuentas y la aprobación de costes se registrarán al completar el primer despliegue.
+Se agregó render.yaml para una instancia 0.5c-512mb con disco persistente de 1 GB, production.py con Waitress y /healthz, y SENAL_DATA_DIR para separar SQLite del directorio del código. Se verificaron las rutas públicas y la creación del catálogo editorial en una base vacía. El procedimiento está en DESPLIEGUE.md. La creación en cuentas y la aprobación de costes se registrarán al completar el primer despliegue.
+
+La conexión a GitHub confirmó la cuenta Rorolly y Render confirmó el workspace My Workspace. GitHub rechazó createRepository con Resource not accessible by integration. Se preparó el commit en work/deployment-repo, pendiente de un repositorio remoto vacío Rorolly/senal-ia. Render está conectado y se podrá planificar el Blueprint cuando el repositorio tenga el código. La aprobación del plan de pago queda pendiente de revisión por el usuario.

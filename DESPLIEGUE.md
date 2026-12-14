@@ -1,6 +1,6 @@
 # GitHub y Render
 
-El despliegue usa el repositorio senal-ia, un servicio Python de Render y un disco persistente de 1 GB. El archivo render.yaml configura una sola instancia Starter, el directorio /var/data/senal-ia y el chequeo /healthz. Este plan y el disco generan cargos según las tarifas de Render. Revisa el presupuesto que indique Render antes de aprobar el plan.
+El despliegue usa el repositorio senal-ia, un servicio Python de Render y un disco persistente de 1 GB. El archivo render.yaml configura una sola instancia 0.5c-512mb, el directorio /var/data/senal-ia y el chequeo /healthz. Las tarifas consultadas indican 7 USD al mes para la instancia y 0,25 USD al mes para 1 GB de disco, antes de impuestos y posibles consumos adicionales. Revisa el presupuesto que indique Render antes de aprobar el plan.
 
 ## Arranque de producción
 
@@ -16,7 +16,7 @@ Waitress ejecuta la interfaz y /api/feed con un proceso y cuatro hilos HTTP. El 
 
 1. Abre el archivo render.yaml de la rama main y revisa los comandos, plan y disco.
 2. Conecta GitHub con Render en Git Deployment Credentials y concede acceso al repositorio privado senal-ia.
-3. Crea un Blueprint desde ese repositorio y revisa el primer plan. Comprueba el servicio Starter y el disco de 1 GB.
+3. Crea un Blueprint desde ese repositorio y revisa el primer plan. Comprueba el servicio 0.5c-512mb y el disco de 1 GB.
 4. Aprueba el plan cuando hayas revisado sus cargos y la creación del servicio. El primer build descarga el modelo de traducción.
 5. Revisa /healthz y /api/feed en la URL que Render asigne. Al primer arranque aparecen las fichas editoriales y se incorporan noticias a medida que respondan las fuentes.
 6. Guarda GITHUB_TOKEN como secreto de Render si necesitas cuotas autenticadas. Las consultas públicas funcionan con sus cuotas públicas cuando falta este token.
