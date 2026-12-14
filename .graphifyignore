@@ -1,0 +1,14 @@
+work/
+.git/
+.codex/
+.agents/
+.aws/
+.engram/
+shared/
+library-files/
+scratch/
+generated_images/
+__pycache__/
+static/transferencia/
+.env
+.env.*

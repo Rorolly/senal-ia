@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: senal-ia
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt && python summaries.py
+    startCommand: python production.py
+    healthCheckPath: /healthz
+    numInstances: 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: SENAL_DATA_DIR
+        value: /var/data/senal-ia
+      - key: PYTHONUNBUFFERED
+        value: "1"
+    disk:
+      name: senal-ia-data
+      mountPath: /var/data
+      sizeGB: 1

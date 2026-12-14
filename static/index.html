@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8fc">
+  <title>Señal IA — Noticias y proyectos de inteligencia artificial</title>
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Navegación">
+      <a class="brand" href="/" aria-label="Señal IA, inicio"><span class="brand-mark" aria-hidden="true">✦</span><span>Señal<span class="brand-accent"> IA</span></span></a>
+      <nav id="navigation" class="navigation" aria-label="Secciones">
+        <button type="button" class="nav-button selected" data-view="Todo" aria-current="page"><span class="nav-icon" aria-hidden="true">⊞</span> Panorama</button>
+        <button type="button" class="nav-button" data-view="Noticias"><span class="nav-icon" aria-hidden="true">▤</span> Noticias</button>
+        <button type="button" class="nav-button" data-view="Modelos"><span class="nav-icon" aria-hidden="true">◈</span> Modelos</button>
+        <button type="button" class="nav-button" data-view="IA aplicada"><span class="nav-icon" aria-hidden="true">⊕</span> IA aplicada</button>
+        <button type="button" class="nav-button" data-view="Proyectos emergentes"><span class="nav-icon" aria-hidden="true">⌘</span> Proyectos emergentes</button>
+        <button type="button" class="nav-button" data-view="Investigación"><span class="nav-icon" aria-hidden="true">⌕</span> Investigación</button>
+        <button type="button" class="nav-button" data-view="Seguridad"><span class="nav-icon" aria-hidden="true">⬡</span> Seguridad en IA</button>
+      </nav>
+      <nav class="navigation topics-nav" aria-label="Temas">
+        <span class="nav-heading">Explorar por tema</span>
+        <button type="button" class="nav-button" data-view="APIs y precios"><span class="nav-icon" aria-hidden="true">$</span> APIs y precios</button>
+        <button type="button" class="nav-button" data-view="Modelos abiertos e IA local"><span class="nav-icon" aria-hidden="true">▣</span> Modelos abiertos e IA local</button>
+        <button type="button" class="nav-button" data-view="Agentes y automatización"><span class="nav-icon" aria-hidden="true">⌁</span> Agentes y automatización</button>
+        <button type="button" class="nav-button" data-view="Evaluaciones reproducibles"><span class="nav-icon" aria-hidden="true">≋</span> Evaluaciones reproducibles</button>
+      </nav>
+      <div class="personal">
+        <button type="button" class="nav-button" data-view="Guardados"><span class="nav-icon" aria-hidden="true">▱</span> Guardados</button>
+      </div>
+      <div class="sidebar-status"><span class="status-dot"></span><span id="sidebar-state">Conectando con las fuentes</span></div>
+    </aside>
+
+    <main id="main">
+      <header class="topbar">
+        <div id="breadcrumb" class="breadcrumb">Panorama</div>
+        <div class="topbar-actions">
+          <form id="search-form" class="searchbox" role="search">
+            <button type="submit" class="search-submit" aria-label="Buscar"><span class="search-icon" aria-hidden="true"></span></button>
+            <input id="search" type="search" placeholder="Buscar por nombre o repositorio…" aria-label="Buscar por nombre o repositorio">
+            <kbd>Ctrl K</kbd>
+          </form>
+          <button type="button" id="theme-switch" class="theme-switch" aria-label="Modo oscuro" aria-pressed="false"><span class="theme-icon" aria-hidden="true"></span><span id="theme-label">Modo oscuro</span></button>
+        </div>
+      </header>
+      <div class="page">
+        <div class="intro">
+          <div><h1 id="page-title">Panorama de IA</h1><p id="page-subtitle">Noticias, modelos y proyectos que puedes llevar a la práctica.</p></div>
+          <span id="sync-time" class="sync-time"></span>
+        </div>
+
+        <section class="hero" id="hero" aria-label="Novedad destacada" hidden></section>
+
+        <div class="columns">
+          <section aria-labelledby="list-title" class="stream">
+            <div class="section-heading">
+              <h2 id="list-title">Últimas novedades</h2>
+              <span id="applied-count" class="applied-count" role="status" hidden></span>
+              <label class="sort-control" id="sort-control"><span class="visually-hidden">Orden</span><select id="sort"><option value="recent">Más recientes</option><option value="detected">Últimas detectadas</option><option value="stars">Más estrellas</option></select></label>
+            </div>
+            <div class="filters" aria-label="Filtrar novedades" id="filters"></div>
+            <div id="applied-toolbar" class="applied-toolbar" hidden>
+              <div class="applied-facet">
+                <span id="type-filter-label">Tipo</span>
+                <div class="filters" id="applied-types" role="group" aria-labelledby="type-filter-label"></div>
+              </div>
+              <div class="applied-facet">
+                <span id="specialty-filter-label">Especialidad</span>
+                <div class="filters" id="applied-filters" role="group" aria-labelledby="specialty-filter-label"></div>
+              </div>
+            </div>
+            <details id="applied-criteria" class="catalogue-criteria" hidden>
+              <summary>Cómo se seleccionan los proyectos</summary>
+              <p>IA aplicada es una selección editorial de proyectos con código público, una tarea concreta y documentación que permite probarla. Incluye herramientas, librerías, skills y ejemplos reproducibles. Revisamos el caso de uso, los requisitos y las condiciones que publica la fuente, con independencia de las estrellas o la antigüedad.</p>
+              <p>Proyectos emergentes también descubre repositorios automáticamente. Su búsqueda de GitHub se centra en repositorios de IA creados en los últimos 45 días que ya tienen al menos 15 estrellas. La lupa global recorre todo el catálogo de Señal IA y permite continuar la búsqueda en GitHub.</p>
+            </details>
+            <div class="filters model-filters" aria-label="Requisitos de modelos y proyectos" id="model-filters" hidden>
+              <button type="button" class="filter" id="filter-local" aria-pressed="false">Ejecución local documentada</button>
+              <button type="button" class="filter" id="filter-commercial" aria-pressed="false">Licencia con uso comercial</button>
+            </div>
+            <div id="search-tools" class="search-tools" hidden>
+              <label>Buscar en <select id="search-scope"><option value="all">Todo el catálogo</option><option value="view">La vista actual</option></select></label>
+              <a id="github-search" class="text-button" target="_blank" rel="noopener noreferrer">Buscar en GitHub ↑</a>
+            </div>
+            <div id="items" aria-busy="true"><p class="empty">Consultando las fuentes…</p></div>
+            <button type="button" id="more" class="more" hidden>Mostrar más</button>
+          </section>
+
+          <aside class="rail" aria-label="Fuentes y proyectos destacados">
+            <section class="panel"><div class="panel-heading"><h2>Proyectos para explorar</h2><span class="panel-symbol" aria-hidden="true">↑</span></div><div id="projects"></div>
+              <button type="button" class="text-button" data-view="Proyectos emergentes">Ver proyectos <span aria-hidden="true">→</span></button>
+            </section>
+            <section class="panel"><div class="panel-heading"><h2>Fuentes monitorizadas</h2><span id="source-count" class="source-count"></span></div><div id="sources"></div></section>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="dialog-top"><span id="detail-category"></span><button type="button" id="close-detail" class="icon-button" aria-label="Cerrar ficha">×</button></div>
+    <div id="detail-content"></div>
+  </dialog>
+</body>
+</html>
